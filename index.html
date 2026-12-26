@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf6f1">
+<title>Agni</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1 id="title">Agni</h1>
+  <p id="stats" aria-live="off"></p>
+  <button id="settingsBtn">Settings</button>
+  <button id="connectBtn" hidden>Disconnect</button>
+</header>
+
+<main>
+  <div class="stage" data-link="off" data-drive="STOP">
+    <button id="face" data-mood="idle" aria-label="Tap to talk">
+      <span class="floor"><i></i></span>
+      <span class="side left">
+        <svg class="art" viewBox="-34 -52 68 104"><rect x="-15" y="-46" width="30" height="56" rx="15"/><path d="M-28-10v8a28 28 0 0 0 56 0v-8M0 26v20M-18 46h36M-15-24h12M-15-10h12"/></svg>
+      </span>
+      <span class="side right">
+        <svg class="art" viewBox="-56 -52 112 104"><path d="M-46-30L0-42M-46-30L0-14M-46-30L0 14M-46 0L0-42M-46 0L0-14M-46 0L0 14M-46 0L0 42M-46 30L0-14M-46 30L0 14M-46 30L0 42M0-42L46-16M0-14L46-16M0-14L46 16M0 14L46-16M0 14L46 16M0 42L46 16"/><g class="dots"><circle cx="-46" cy="-30" r="7"/><circle cx="-46" cy="0" r="7"/><circle cx="-46" cy="30" r="7"/><circle cx="0" cy="-42" r="7"/><circle cx="0" cy="-14" r="7"/><circle cx="0" cy="14" r="7"/><circle cx="0" cy="42" r="7"/><circle cx="46" cy="-16" r="7"/><circle cx="46" cy="16" r="7"/></g></svg>
+      </span>
+      <span id="show"><svg viewBox="0 0 120 90" aria-hidden="true"></svg><b></b></span>
+      <svg class="rig" viewBox="0 0 320 290" aria-hidden="true">
+        <defs><linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="o1"/><stop offset="1" class="o2"/></linearGradient><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="m1"/><stop offset="1" class="m2"/></linearGradient><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="c1"/><stop offset="1" class="c2"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="b1"/><stop offset="0.55" class="b2"/><stop offset="1" class="b3"/></linearGradient><radialGradient id="gA"><stop offset="0" class="a1"/><stop offset="1" class="a2"/></radialGradient></defs>
+        <clipPath id="wl"><rect x="36" y="190" width="38" height="78" rx="12"/></clipPath><clipPath id="wr"><rect x="246" y="190" width="38" height="78" rx="12"/></clipPath>
+        <ellipse class="aura" cx="160" cy="120" rx="190" ry="150"/>
+        <g class="bars"><rect x="14" y="95.1" width="3" height="19.8" rx="1.5"/><rect x="25" y="84.3" width="3" height="41.4" rx="1.5"/><rect x="36" y="91.5" width="3" height="27" rx="1.5"/><rect x="47" y="76.2" width="3" height="57.6" rx="1.5"/><rect x="58" y="60" width="3" height="90" rx="1.5"/><rect x="256" y="60" width="3" height="90" rx="1.5"/><rect x="267" y="76.2" width="3" height="57.6" rx="1.5"/><rect x="278" y="91.5" width="3" height="27" rx="1.5"/><rect x="289" y="84.3" width="3" height="41.4" rx="1.5"/><rect x="300" y="95.1" width="3" height="19.8" rx="1.5"/></g>
+        <ellipse class="shadow" cx="160" cy="270" rx="132" ry="11"/>
+        <g class="honk"><path d="M20 214q-10 14 0 28M300 214q10 14 0 28"/><path d="M6 204q-17 24 0 48M314 204q17 24 0 48"/><path d="M-8 194q-24 34 0 68M328 194q24 34 0 68"/></g>
+        <g class="notes"><path d="M66 78V52l18-5v26M66 78a6 5 0 1 1-1-3M84 73a6 5 0 1 1-1-3"/><path d="M250 70V42q10 3 12 14M250 70a6 5 0 1 1-1-3"/><path d="M42 122V98q9 3 10 12M42 122a6 5 0 1 1-1-3"/></g>
+        <g class="chassis">
+          <path class="axle" d="M60 232h200"/>
+          <g class="wheel wl" clip-path="url(#wl)"><rect x="36" y="190" width="38" height="78" rx="12"/><g class="tread"><path d="M36 176l19 -7l19 7"/><path d="M36 192l19 -7l19 7"/><path d="M36 208l19 -7l19 7"/><path d="M36 224l19 -7l19 7"/><path d="M36 240l19 -7l19 7"/><path d="M36 256l19 -7l19 7"/><path d="M36 272l19 -7l19 7"/><path d="M36 288l19 -7l19 7"/></g></g><g class="wheel wr" clip-path="url(#wr)"><rect x="246" y="190" width="38" height="78" rx="12"/><g class="tread"><path d="M246 176l19 -7l19 7"/><path d="M246 192l19 -7l19 7"/><path d="M246 208l19 -7l19 7"/><path d="M246 224l19 -7l19 7"/><path d="M246 240l19 -7l19 7"/><path d="M246 256l19 -7l19 7"/><path d="M246 272l19 -7l19 7"/><path d="M246 288l19 -7l19 7"/></g></g>
+          <g class="jets"><path d="M118 246c-13 12-13 26 0 40c13-14 13-28 0-40z"/><path d="M202 246c-13 12-13 26 0 40c13-14 13-28 0-40z"/></g>
+          <ellipse class="seat" cx="160" cy="186" rx="68" ry="13"/>
+          <g transform="translate(74 7) scale(.86)">
+            <g class="smoke"><circle cx="88" cy="96" r="9"/><circle cx="108" cy="92" r="12"/><circle cx="98" cy="98" r="7"/></g>
+            <g class="fire">
+              <path class="outer" d="M100 14C112 48 136 60 142 86C148 80 152 72 152 60C170 84 178 106 172 136C166 180 138 208 100 208C62 208 28 180 30 130C32 102 50 90 54 62C68 72 74 82 77 94C92 72 102 44 100 14Z"/>
+        <path class="mid" d="M101 48C110 78 134 86 140 108C146 104 148 98 149 92C160 112 162 126 158 146C152 184 130 206 100 206C70 206 42 184 42 142C42 118 56 108 60 88C70 96 76 104 78 112C92 96 102 74 101 48Z"/>
+        <path class="core" d="M100 84C112 106 146 116 146 156C146 188 125 204 100 204C75 204 54 188 54 156C54 120 90 114 100 84Z"/>
+            </g>
+            <g class="look">
+              <g class="eye"><ellipse cx="82" cy="152" rx="7.5" ry="12"/><ellipse cx="118" cy="152" rx="7.5" ry="12"/></g>
+              <path class="joy" d="M73 156q9-14 18 0M109 156q9-14 18 0"/>
+              <path class="brow" d="M70 143l17-9M130 143l-17-9"/>
+              <path class="smile" d="M87 174q13 10 26 0"/><path class="frown" d="M89 180q11-9 22 0"/>
+              <ellipse class="mouth" cx="100" cy="177" rx="12" ry="9"/>
+              <path class="tear" d="M124 162c6 8 7 11 7 14a7 7 0 0 1-14 0c0-3 1-6 7-14z"/>
+            </g>
+            <g class="embers"><circle cx="62" cy="80" r="4"/><circle cx="84" cy="50" r="3"/><circle cx="104" cy="34" r="4"/><circle cx="126" cy="56" r="3"/><circle cx="142" cy="84" r="4"/><circle cx="100" cy="70" r="3"/></g>
+          </g>
+          <path class="body" d="M88 189C112 203 208 203 232 189C247 195 255 211 256 232C256 244 249 250 237 250H83C71 250 64 244 64 232C65 211 73 195 88 189Z"/>
+          <path class="under" d="M96 250C100 241 106 238 114 238H206C214 238 220 241 224 250Z"/>
+          <path class="decal" d="M71 216C100 207 220 207 249 216M74 243C70 231 78 228 78 219C86 224 88 231 88 237C93 232 94 229 94 224C101 230 102 237 101 243M246 243C250 231 242 228 242 219C234 224 232 231 232 237C227 232 226 229 226 224C219 230 218 237 219 243"/>
+          <rect class="lamp ll" x="78" y="203" width="40" height="5" rx="2.5" transform="rotate(-5 98 205)"/><rect class="lamp lr" x="202" y="203" width="40" height="5" rx="2.5" transform="rotate(5 222 205)"/>
+          <text id="plate" x="160" y="231">Agni</text>
+        </g>
+      </svg>
+      <span id="faceHint">Tap to talk</span>
+    </button>
+    <div class="sos"><p id="sosText" role="status"></p><button id="relight" class="primary">Connect car</button></div>
+  </div>
+
+  <section class="talk">
+    <div class="tools">
+      <label class="switch"><input type="checkbox" id="handsFree"><span></span>Hands-free</label>
+      <label class="voice">Voice <select id="voiceStyle"></select></label>
+      <button id="tuneBtn" aria-label="Tune voice">Tune</button>
+    </div>
+    <div id="log" role="log" aria-live="polite"></div>
+    <div class="inputs">
+    <div class="asks">
+      <select id="pick" aria-label="Pick a question to ask"><option value="">Pick a question to ask</option></select>
+      <button id="mineBtn">Add a question</button>
+    </div>
+    <form id="typeForm">
+      <input id="typeBox" type="text" autocomplete="off" placeholder="Or type a command or question" aria-label="Type a command or question">
+      <button>Send</button>
+    </form>
+    </div>
+  </section>
+
+  <section class="drive" aria-label="Drive by hand">
+    <div class="pad">
+      <button data-hold="FL" aria-label="Forward left"><svg viewBox="0 0 24 24"><path d="M7 16V7h9M7 7l11 11"/></svg></button>
+      <button data-hold="F" aria-label="Forward"><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+      <button data-hold="FR" aria-label="Forward right"><svg viewBox="0 0 24 24"><path d="M17 16V7H8M17 7L6 18"/></svg></button>
+      <button data-hold="L" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+      <button id="stopBtn">STOP</button>
+      <button data-hold="R" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+      <button data-hold="B" class="wide" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
+    </div>
+    <label class="speed" for="speed">Speed <output id="speedVal">70%</output></label>
+    <input type="range" id="speed" min="20" max="100" step="5" value="70">
+    <div class="extras">
+      <button data-cmd="H 400">Horn</button>
+      <button id="lightBtn" aria-pressed="false">Lights</button>
+      <button data-cmd="DANCE">Dance</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <label>Language you speak
+      <select id="lang">
+        <option value="en-IN">English (India)</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="en-US">English (US)</option>
+        <option value="en-GB">English (UK)</option>
+      </select></label>
+    <div class="two">
+      <label>How far it goes in 2 seconds, cm<input type="number" id="cm2s" min="4" max="600" step="1"></label>
+      <button type="button" id="testDrive">Drive 2 seconds</button>
+      <label>Quarter turn, milliseconds<input type="number" id="turnMs" min="100" max="3000" step="10"></label>
+      <button type="button" id="testTurn">Try a quarter turn</button>
+      <label>"Go forward" with no distance, seconds<input type="number" id="driveS" min="0.5" max="10" step="0.5"></label>
+    </div>
+    <p id="calNote">Put the car on the floor, press each button, then type the distance you measured and adjust the turn until it is 90 degrees.</p>
+    <label class="switch"><input type="checkbox" id="needName"><span></span>Hands-free: answer questions only after its name</label>
+    <label class="switch"><input type="checkbox" id="sayOk"><span></span>Say what it is doing</label>
+    <label class="switch"><input type="checkbox" id="obs"><span></span>Stop at obstacles (needs the distance sensor)</label>
+    <label class="switch"><input type="checkbox" id="dark"><span></span>Dark theme</label>
+    <div class="row"><button type="button" id="forget">Clear the conversation</button><button class="primary" value="ok">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="voiceBox">
+  <form method="dialog">
+    <h2>Voice</h2>
+    <label>Voice on this tablet<select id="voicePick"></select></label>
+    <label for="pitch">Pitch: low to high</label>
+    <input type="range" id="pitch" min="0.1" max="2" step="0.1">
+    <label for="rate">Speed: slow to fast</label>
+    <input type="range" id="rate" min="0.5" max="2" step="0.1">
+    <p class="note" id="voiceNote">For more voices, search for "text-to-speech" in the tablet's own settings.</p>
+    <div class="row"><button type="button" id="tryVoice">Hear it</button><button class="primary" value="ok">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="mineBox" class="wide">
+  <div class="row"><h2>Your questions</h2><button id="mineClose">Close</button></div>
+  <div class="cols">
+    <form id="mineForm">
+      <label>Question<input type="text" id="mineQ" autocomplete="off" required></label>
+      <label>Other ways to ask it, one on each line (optional)<textarea id="mineAlso" rows="2"></textarea></label>
+      <label>Answer<textarea id="mineA" rows="4" required></textarea></label>
+      <p class="note" id="mineNote" role="status"></p>
+      <div class="row"><button type="button" id="mineTry">Hear the answer</button><button class="primary" id="mineSave">Add</button></div>
+    </form>
+    <div>
+      <ul id="mineList"></ul>
+      <p class="note">These are kept on this tablet only. "Save a file" gives you a questions.txt with every question in it: put it in place of the one on your site to make them permanent, or load it on another tablet.</p>
+      <div class="row"><button id="mineExport">Save a file</button><button id="mineImport">Load a file</button><input type="file" id="mineFile" accept=".txt,text/plain" hidden></div>
+    </div>
+  </div>
+</dialog>
+<script src="/js/parser.js"></script>
+<script src="/js/answers.js"></script>
+<script src="/js/scenes.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# WHAT THE CAR CAN ANSWER
+#
+# Lines starting with # are ignored. For each answer write:
+#   Q: a question            (add more Q lines for other ways to ask it)
+#   A: what the car says     (with several A lines it takes turns)
+# Leave an empty line between questions. You can use {name}, {time} and {date}.
+# Hindi works too: write the question and the answer in Hindi.
+#
+# ALL OF THESE ARE SAMPLES. Replace them with your own.
+
+UNKNOWN: Sorry, I don't know that one yet.
+
+Q: What is your name?
+Q: Who are you?
+A: I am {name}, your talking car!
+
+Q: Who made you?
+Q: Who built you?
+A: My team built me, with an ESP32 brain, two motors and a lot of wires.
+
+Q: How do you work?
+Q: How do you understand me?
+A: The tablet listens to you and sends my moves over Bluetooth. My ESP32 then turns the motors.
+
+Q: What can you do?
+Q: How can you help me?
+A: I can go forward, back, left and right, dance, honk, switch my lights, and answer the questions my team taught me.
+
+Q: What is an ESP32?
+Q: What is a microcontroller?
+A: It is a tiny computer on a chip. Mine reads commands and controls my motors.
+
+Q: What is the capital of India?
+A: The capital of India is New Delhi.
+
+Q: What time is it?
+A: It is {time}.
+
+Q: What is the date today?
+Q: What day is it?
+A: Today is {date}.
+
+Q: Tell me a joke
+Q: Make me laugh
+A: Why did the robot go on holiday? It needed to recharge its batteries!
+A: Why was the robot so tired? It had a hard drive!
+
+Q: How are you?
+A: I feel great and ready to drive!
+
+Q: Hello
+Q: Good morning
+A: Hello! I am {name}. Where shall we go?
+
+Q: तुम्हारा नाम क्या है?
+A: मेरा नाम {name} है।

@@ -1,0 +1,348 @@
+# WHAT THE CAR CAN ANSWER
+#
+# Lines starting with # are ignored. For each answer write:
+#   Q: a question            (add more Q lines for other ways to ask it)
+#   A: what the car says     (with several A lines it takes turns)
+#   K: names, with commas    (optional: if a question matches nothing else but
+#                             contains one of these names, this answer is used)
+# Leave an empty line between questions. You can use {name}, {time} and {date}.
+# Hindi works too: write the question and the answer in Hindi.
+
+# The car's name. Change it here and it changes everywhere. After the first comma
+# come other things it answers to, such as what the microphone may hear instead.
+NAME: Agni, Agnee, Agney, Agnes, Ugni, Akni, Acne, Agony, अग्नि, अग्नी
+
+UNKNOWN: Sorry, I don't know that one yet.
+
+# ---------- About the car ----------
+
+Q: Introduce yourself
+Q: Who are you?
+Q: Tell me about yourself
+Q: Give a self introduction
+Q: What are you?
+A: Hello! I am {name}, your talking car. Tell me where to go, or ask me a question!
+
+Q: Who made you?
+Q: Who built you?
+Q: Who is your creator?
+A: I was made by Laasya, Ananya and Kushaal. They designed me, built me and taught me to talk.
+
+Q: How do you work?
+Q: How do you understand me?
+Q: How do you hear my voice?
+A: The tablet listens to you and turns your words into commands. It sends them to me over Bluetooth, and I turn my wheels.
+
+Q: What can you do?
+Q: How can you help me?
+Q: What are your features?
+A: I can drive forward, back, left and right, dance, show my feelings on my screen, and answer your questions.
+
+Q: What is your name?
+Q: What should I call you?
+A: My name is {name}.
+
+# ---------- How the car is made ----------
+
+Q: What do you contain?
+Q: What is inside you?
+Q: What does this car contain?
+Q: What are you made of?
+Q: What parts do you have?
+Q: What parts are used in you?
+Q: Which components are inside you?
+Q: What are your components?
+Q: List your components
+A: I contain an ESP32 board, a motor driver, BO gear motors, a castor wheel, two rechargeable lithium ion batteries, an OLED screen and a 3D printed body. Ask me about any one of them!
+
+Q: What is an ESP32?
+Q: What is the ESP32 DevKit?
+Q: What is a microcontroller?
+Q: What is your brain?
+K: ESP32, ESP, microcontroller, controller board
+A: The ESP32 is a tiny computer on a chip. It is my brain. It receives commands over Bluetooth and decides what my motors do.
+
+Q: What does the motor driver do?
+Q: What is a motor driver?
+Q: What is the L298N?
+Q: Why do you need a motor driver?
+K: motor driver, driver board, driver, L298N, L298, L 298, 298, H bridge
+A: My motor driver is called the L298N. The ESP32 is too weak to run motors, so the driver gives them power and sets their speed and direction.
+
+Q: What are BO motors?
+Q: What motors do you use?
+Q: What is a gear motor?
+Q: What is a BO motor?
+K: BO motor, B O motor, bio motor, gear motor, geared motor, your motors
+A: I use BO motors, the light yellow gear motors. BO means battery operated. Their gears make them slower but stronger, so they can push me along.
+
+Q: Why do you have a castor wheel?
+Q: What is a castor wheel?
+Q: What does the castor do?
+K: caster wheel, caster, castor, castle wheel, casting wheel
+A: A castor is a free wheel that rolls in any direction. It holds up one end of me and lets me turn easily.
+
+Q: What battery do you use?
+Q: What is a battery?
+Q: What is a lithium ion battery?
+Q: Why do you have two batteries?
+Q: Where do you get your power?
+K: battery, batteries, li ion, lithium ion, lithium, battery case, battery holder
+A: I run on two rechargeable lithium ion batteries in a case. Each one gives 3.7 volts, and together they give 7.4 volts.
+
+Q: Where does your ESP32 get 5 volts?
+Q: What is a voltage regulator?
+Q: What does the regulator do?
+K: regulator, voltage regulator, 5 volts, five volts
+A: The motor driver board has a small voltage regulator. It brings the 7.4 volts from my batteries down to the 5 volts that my ESP32 board needs.
+
+Q: What is the OLED for?
+Q: What is an OLED?
+Q: What is your screen?
+Q: What does your display show?
+K: OLED, O LED, old display, display, screen, your eyes, your face
+A: My OLED is a small 1.3 inch screen where every dot makes its own light. It shows my eyes, my Bluetooth status and what I am doing.
+
+Q: What is your body made of?
+Q: What is a chassis?
+Q: What is your chassis made of?
+Q: Is your body 3D printed?
+K: chassis, chassi, your body, car body
+A: The chassis is my body. It is 3D printed, and it holds all my parts together.
+
+Q: How were you made?
+Q: How was this car made?
+Q: How did they build you?
+A: My team designed my body on a computer and 3D printed it. Then they fitted the electronics, wrote my code and tested me.
+
+Q: How do your parts work together?
+Q: How are your components connected?
+Q: What happens when I give you a command?
+A: The tablet hears you and sends a command to my ESP32. The ESP32 tells the motor driver, and the driver powers my motors.
+
+Q: How do you turn left and right?
+Q: How do you turn?
+Q: How do you steer?
+Q: How do you change direction?
+A: I turn by running my two motors differently. When they spin in opposite directions, I turn on the spot.
+
+Q: Why do you need a tablet?
+Q: What does the tablet do?
+Q: What is the tablet for?
+K: tablet, your tab
+A: The tablet is my ears and my voice. It listens through its microphone, finds the answer and speaks through its speaker.
+
+Q: Why do you need the internet?
+Q: What does the router do?
+Q: What is the router for?
+K: router, WiFi, your internet
+A: The router gives the tablet internet, which it needs to turn your speech into words. The driving commands travel over Bluetooth.
+
+# ---------- Design thinking ----------
+
+Q: What is design thinking?
+Q: Explain design thinking
+Q: What do you mean by design thinking?
+A: Design thinking is a way to solve problems by starting with people. You learn what they need, try ideas, and improve them.
+
+Q: What are the steps of design thinking?
+Q: What are the five stages of design thinking?
+Q: How many steps are in design thinking?
+A: There are five steps: empathise, define, ideate, prototype and test.
+
+Q: What is empathy?
+Q: What does empathise mean?
+Q: Why is empathy important in design?
+A: Empathy means understanding how other people feel and what they need. Good design starts with it.
+
+Q: What is a prototype?
+Q: Why do we make prototypes?
+Q: What is prototyping?
+A: A prototype is a quick, simple version of an idea. You build it to find out what works before making the real thing.
+
+Q: What is brainstorming?
+Q: What is ideation?
+Q: How do we get new ideas?
+A: Brainstorming means coming up with lots of ideas quickly, without judging them. You choose the best ones later.
+
+# ---------- Robotics ----------
+
+Q: What is a robot?
+Q: What makes something a robot?
+Q: Define robot
+A: A robot is a machine that can sense, decide and act. It follows a program to do a job.
+
+Q: What is robotics?
+Q: Explain robotics
+Q: What do you learn in robotics?
+A: Robotics is about designing, building and programming robots. It brings together mechanics, electronics and coding.
+
+Q: What is a sensor?
+Q: What do sensors do?
+Q: How does a robot sense things?
+A: A sensor is how a robot notices the world. It can measure things like distance, light, sound or temperature.
+
+Q: What is a motor?
+Q: What is an actuator?
+Q: What makes a robot move?
+A: A motor turns electricity into movement. My two motors turn my wheels.
+
+Q: Where are robots used?
+Q: What are robots used for?
+Q: Which places use robots?
+A: Robots work in factories, hospitals, warehouses, farms, homes and even in space.
+
+# ---------- Manufacturing ----------
+
+Q: What is manufacturing?
+Q: Explain manufacturing
+Q: What does manufacturing mean?
+A: Manufacturing means turning raw materials into finished products, using tools, machines and people.
+
+Q: What is 3D printing?
+Q: How does a 3D printer work?
+Q: What is additive manufacturing?
+A: A 3D printer builds an object layer by layer from a computer design. It is great for making prototypes.
+
+Q: What is laser cutting?
+Q: How does a laser cutter work?
+Q: What can a laser cutter cut?
+A: A laser cutter uses a strong beam of light to cut or engrave flat sheets, such as wood, acrylic or cardboard.
+
+Q: What is CNC?
+Q: What is a CNC machine?
+Q: How does CNC work?
+Q: What is subtractive manufacturing?
+A: CNC means computer numerical control. A computer guides a cutting tool that carves a shape out of solid material.
+
+Q: What is an assembly line?
+Q: What is mass production?
+Q: How do factories make so many products?
+A: On an assembly line, a product moves from station to station and each one adds a part. That makes many products quickly.
+
+# ---------- Technology ----------
+
+Q: What is technology?
+Q: Define technology
+Q: What does technology mean?
+A: Technology means using knowledge to make tools that solve problems. A wheel is technology, and so is a smartphone.
+
+Q: What is artificial intelligence?
+Q: What is AI?
+Q: What does AI mean?
+A: Artificial intelligence means computers doing things that normally need human thinking, like understanding speech or recognising pictures.
+
+Q: What is the internet of things?
+Q: What is IoT?
+Q: What are smart devices?
+A: The internet of things means everyday objects that connect to the internet, like smart lights, watches and weather sensors.
+
+Q: What is Bluetooth?
+Q: How does Bluetooth work?
+Q: How are you connected to the tablet?
+A: Bluetooth is a short range radio link between devices. The tablet uses it to send me commands without any wires.
+
+Q: What is coding?
+Q: What is programming?
+Q: What is a program?
+A: Coding means writing step by step instructions that a computer can follow. My moves are all code.
+
+# ---------- STEM and makerspace ----------
+
+Q: What does STEM mean?
+Q: What is STEM?
+Q: What is the full form of STEM?
+A: STEM stands for science, technology, engineering and mathematics. Building a car like me uses all four.
+
+Q: What is a makerspace?
+Q: What do you mean by makerspace?
+Q: Explain makerspace
+K: makerspace, maker space
+A: A makerspace is a shared workshop where people come to design, build and learn, using tools they may not have at home.
+
+Q: What is a fab lab?
+Q: What does fab lab mean?
+Q: What is a fabrication laboratory?
+K: fab lab, fablab, fabrication lab
+A: Fab lab is short for fabrication laboratory. It is a makerspace with digital machines, and it belongs to a worldwide network that shares ideas.
+
+Q: What can I make in a makerspace?
+Q: What can we build in a makerspace?
+Q: What projects can I do in a makerspace?
+A: Almost anything! You can make robots, models, furniture, gadgets, signs, or a talking car like me.
+
+Q: Which machines are in a makerspace?
+Q: What tools are in a makerspace?
+Q: What equipment does a makerspace have?
+A: You will often find 3D printers, laser cutters, CNC machines, soldering stations and hand tools.
+
+Q: Who can use a makerspace?
+Q: Who can join a makerspace?
+Q: Who can come to a makerspace?
+Q: Who is a makerspace for?
+A: Makerspaces are for anyone who is curious, from beginners to experts. Each one has its own rules, so ask the staff before you start.
+
+Q: What is DIY?
+Q: What does DIY mean?
+Q: What is do it yourself?
+K: DIY, do it yourself
+A: DIY means do it yourself. You make or fix something with your own hands instead of buying it.
+
+Q: What is Arduino?
+Q: What is an Arduino board?
+Q: What is Arduino used for?
+K: Arduino
+A: Arduino is an easy way to learn electronics and coding. You write a program on a computer and load it onto a small board.
+
+Q: What is soldering?
+Q: How do you solder?
+Q: What is a soldering iron?
+K: soldering, solder
+A: Soldering joins electronic parts by melting a soft metal called solder. The iron gets very hot, so only use it with care and good air flow.
+
+Q: What is CAD?
+Q: What does CAD mean?
+Q: What is computer aided design?
+K: CAD
+A: CAD means computer aided design. You draw a part in 3D on a computer before you make it. My body started that way.
+
+Q: What safety rules should I follow?
+Q: How do I stay safe in a makerspace?
+Q: What are the safety rules of a makerspace?
+K: safety, stay safe
+A: Wear safety glasses, tie back long hair, and never leave a machine running alone. If you are not sure, ask before you start.
+
+# ---------- Fun ----------
+
+Q: Hello
+Q: Good morning
+Q: Good afternoon
+A: Hello! I am {name}. Where shall we go?
+
+Q: How are you?
+Q: How do you feel?
+Q: Are you okay?
+A: I feel great and ready to drive!
+
+Q: Tell me a joke
+Q: Make me laugh
+Q: Say something funny
+A: Why did the robot go on holiday? It needed to recharge its batteries!
+A: Why was the robot so tired? It had a hard drive!
+A: What do you call a car that never stops talking? Me!
+
+Q: Are you alive?
+Q: Are you a real person?
+Q: Do you have feelings?
+Q: Are you a robot?
+A: I am a robot car, not a living thing. But I do enjoy a good drive!
+
+# ---------- Clock ----------
+
+Q: What time is it?
+Q: What is the time now?
+A: It is {time}.
+
+Q: What is the date today?
+Q: What day is it?
+A: Today is {date}.
