@@ -97,7 +97,7 @@ Choose how it sounds with **Voice** on the main screen. **Tune voice** has the t
 | "keep going forward" | drives until you say "stop" |
 | "turn left", "turn right 45 degrees" | turns; 90 degrees if you give no angle |
 | "go forward then turn left" | does both in order |
-| "faster", "speed 50", "dance", "honk" | does that; honking needs the buzzer |
+| "faster", "speed 50", "dance", "honk" | does that; the horn sounds from the tablet, so turn its media volume up |
 | "lights on" | makes the whole OLED glow, and lights the headlight LEDs if fitted |
 | "stop" | stops at once |
 | "aage chalo", "peeche jao", "baaye mudo", "ruko" | the same in Hindi |

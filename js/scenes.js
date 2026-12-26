@@ -17,7 +17,6 @@
     chip: ['ESP32', '<rect x="38" y="23" width="44" height="44" rx="5"/><path d="M49 23v-8M60 23v-8M71 23v-8M49 67v8M60 67v8M71 67v8M38 34h-8M38 45h-8M38 56h-8"/><rect class="pulse on" x="49" y="34" width="22" height="22" rx="3"/><path class="flow" d="M82 34H94L102 26H114M82 45H114M82 56H94L102 64H114"/>'],
     driver: ['L298N driver', '<rect x="36" y="20" width="48" height="50" rx="5"/><rect class="pulse on" x="50" y="36" width="20" height="18" rx="2"/><path d="M44 27h.1M52 27h.1M60 27h.1M68 27h.1M76 27h.1M44 63h.1M52 63h.1M60 63h.1M68 63h.1M76 63h.1"/><path class="flow" d="M8 45H36M84 34H112M84 56H112"/>'],
     motor: ['BO motor', '<rect x="8" y="33" width="42" height="24" rx="5"/><rect x="50" y="29" width="18" height="32" rx="2"/><path d="M56 29v32M62 29v32M68 45h12"/>' + wheel(94, 45, 17)],
-    castor: ['Castor wheel', '<path d="M36 18h48M60 18v10M46 28h28M46 28l6 28M74 28l-6 28"/>' + wheel(60, 58, 14) + '<path class="flow" d="M16 74H104"/>'],
     battery: ['Li-ion batteries', '<rect x="14" y="16" width="92" height="58" rx="6"/><rect x="24" y="23" width="68" height="19" rx="5"/><path d="M92 28h5v9h-5"/><rect x="28" y="48" width="68" height="19" rx="5"/><path d="M28 53h-5v9h5"/><g class="on"><rect class="pulse" x="31" y="27" width="22" height="11" rx="2"/><rect class="pulse" x="61" y="27" width="22" height="11" rx="2"/><rect class="pulse" x="36" y="52" width="22" height="11" rx="2"/><rect class="pulse" x="66" y="52" width="22" height="11" rx="2"/></g>'],
     regulator: ['5 V regulator', '<path d="M42 40h34v26H42ZM46 40V24H72V40M50 66v10M59 66v10M68 66v10"/><circle cx="59" cy="32" r="3"/><rect class="pulse on" x="51" y="47" width="16" height="12" rx="2"/><path class="flow" d="M6 44H42M76 56H114"/><text x="20" y="37">7.4 V</text><text x="98" y="49">5 V</text>'],
     oled: ['OLED face', '<rect x="22" y="14" width="76" height="56" rx="6"/><rect x="29" y="21" width="62" height="36" rx="2"/><g class="on blink"><rect x="42" y="30" width="11" height="17" rx="4"/><rect x="67" y="30" width="11" height="17" rx="4"/></g><path d="M50 64h.1M57 64h.1M64 64h.1M71 64h.1"/>'],
@@ -41,8 +40,8 @@
   const topics = [
     [/contain|parts work together|how were you made|how do you work/i, 'inside'],
     [/motor driver|l ?298/i, 'driver'], [/regulator|5 volts/i, 'regulator'], [/batter|lithium|li-?ion/i, 'battery'],
-    [/castor|caster/i, 'castor'], [/oled|display/i, 'oled'], [/sensor|ultrasonic/i, 'sensor'],
-    [/3d print|chassis|your body/i, 'print'], [/laser/i, 'laser'], [/solder/i, 'solder'], [/\bcad\b/i, 'cad'],
+    [/oled|display/i, 'oled'], [/sensor|ultrasonic/i, 'sensor'],
+    [/3d print/i, 'print'], [/laser|chassis|your body/i, 'laser'], [/solder/i, 'solder'], [/\bcad\b/i, 'cad'],
     [/design thinking|empathy/i, 'think'], [/brainstorm|prototype|idea/i, 'idea'],
     [/bluetooth|tablet/i, 'ble'], [/internet|wi-?fi|router/i, 'wifi'], [/artificial intelligence|\bai\b/i, 'ai'],
     [/arduino|esp32/i, 'chip'], [/coding|program/i, 'code'], [/safety/i, 'goggles'],

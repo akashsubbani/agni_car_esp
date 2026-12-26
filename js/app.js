@@ -163,10 +163,34 @@ function fromCar(raw) {
     speak('Something is in my way, so I stopped.');
     showScene('sensor', p[1] + ' cm');
   } else if (p[0] === 'OK' && p[1] === 'DANCE') flash('party', 3400);
-  else if (p[0] === 'OK' && p[1] === 'H') flash('honk-on', 600);
 }
+// The horn sounds from this tablet, not from the car, so it works without a connection too.
+let audio = null;
+function honk() {
+  flash('honk-on', 600);
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    const t = audio.currentTime + 0.02, vol = audio.createGain(), soft = audio.createBiquadFilter();
+    soft.type = 'lowpass'; soft.frequency.value = 2400;
+    vol.gain.setValueAtTime(0, t);
+    vol.gain.linearRampToValueAtTime(0.35, t + 0.02);
+    vol.gain.setValueAtTime(0.35, t + 0.45);
+    vol.gain.linearRampToValueAtTime(0, t + 0.55);
+    soft.connect(vol); vol.connect(audio.destination);
+    [420, 525].forEach(hz => {  // two notes together, like a real car horn
+      const o = audio.createOscillator();
+      o.type = 'sawtooth'; o.frequency.value = hz;
+      o.connect(soft); o.start(t); o.stop(t + 0.6);
+    });
+  } catch (e) { log('This browser could not play the horn.'); }
+}
+const isHorn = a => a.cmd === 'H';
 function run(actions) {
   if (!actions || !actions.length) return;
+  if (actions.some(isHorn)) honk();
+  actions = actions.filter(a => !isHorn(a));
+  if (!actions.length) return;
   const wires = planWire(actions, state);
   if (!rx) { log('The car is not connected, so it will not move.'); return; }
   wires.forEach(send);
@@ -378,7 +402,9 @@ function handle(text, spoken) {
   const last = cmd.actions[cmd.actions.length - 1];
   const endless = window.CarParser.MOVES.includes(last.cmd) && !last.ms;
   // While driving with no end time, listen at once instead of talking, so "stop" is heard.
-  if (cfg.sayOk && cmd.say && !endless && rx) speak(cmd.say); else if (endless && spoken) listen(); else resume();
+  if (cfg.sayOk && cmd.say && !endless && rx) speak(cmd.say); else if (endless && spoken) listen();
+  else if (cmd.actions.some(isHorn)) setTimeout(resume, 700);  // don't listen to the horn
+  else resume();
 }
 function stopNow() { send('S'); shutUp(); resume(); }
 
@@ -404,6 +430,7 @@ document.querySelectorAll('[data-hold]').forEach(b => {
   b.addEventListener('contextmenu', e => e.preventDefault());
 });
 document.querySelectorAll('[data-cmd]').forEach(b => { b.onclick = () => send(b.dataset.cmd); });
+$('hornBtn').onclick = honk;
 $('lightBtn').onclick = () => run([{ cmd: state.lights ? 'LED_OFF' : 'LED_ON', ms: 0 }]);
 $('speed').oninput = () => { state.speed = +$('speed').value; showControls(); };
 $('speed').onchange = () => send('V ' + state.speed);

@@ -53,7 +53,7 @@ Q: What parts are used in you?
 Q: Which components are inside you?
 Q: What are your components?
 Q: List your components
-A: I contain an ESP32 board, a motor driver, BO gear motors, a castor wheel, two rechargeable lithium ion batteries, an OLED screen and a 3D printed body. Ask me about any one of them!
+A: I contain an ESP32 board, a motor driver, BO gear motors, two rechargeable lithium ion batteries, an OLED screen and a laser cut body. Ask me about any one of them!
 
 Q: What is an ESP32?
 Q: What is the ESP32 DevKit?
@@ -75,12 +75,6 @@ Q: What is a gear motor?
 Q: What is a BO motor?
 K: BO motor, B O motor, bio motor, gear motor, geared motor, your motors
 A: I use BO motors, the light yellow gear motors. BO means battery operated. Their gears make them slower but stronger, so they can push me along.
-
-Q: Why do you have a castor wheel?
-Q: What is a castor wheel?
-Q: What does the castor do?
-K: caster wheel, caster, castor, castle wheel, casting wheel
-A: A castor is a free wheel that rolls in any direction. It holds up one end of me and lets me turn easily.
 
 Q: What battery do you use?
 Q: What is a battery?
@@ -106,14 +100,15 @@ A: My OLED is a small 1.3 inch screen where every dot makes its own light. It sh
 Q: What is your body made of?
 Q: What is a chassis?
 Q: What is your chassis made of?
+Q: Is your body laser cut?
 Q: Is your body 3D printed?
 K: chassis, chassi, your body, car body
-A: The chassis is my body. It is 3D printed, and it holds all my parts together.
+A: The chassis is my body. It was designed in AutoCAD and cut out with a laser cutter, and it holds all my parts together.
 
 Q: How were you made?
 Q: How was this car made?
 Q: How did they build you?
-A: My team designed my body on a computer and 3D printed it. Then they fitted the electronics, wrote my code and tested me.
+A: My team designed my body in AutoCAD and cut it out with a laser cutter. Then they fitted the electronics, wrote my code and tested me.
 
 Q: How do your parts work together?
 Q: How are your components connected?

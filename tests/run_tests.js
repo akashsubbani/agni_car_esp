@@ -70,8 +70,8 @@ mine.items.forEach(it => it.q.forEach(q => {
 ok('no question is listed twice', new Set(mine.items.flatMap(it => it.q.map(q => q.toLowerCase()))).size, mine.items.flatMap(it => it.q).length);
 // Which small drawing goes with which answer
 const S = require('../js/scenes.js'), drawn = t => S.pick(Q.find(mine, t, mine.names).item);
-[['what do you contain', 'inside'], ['what is the esp32', 'chip'], ['what does the motor driver do', 'driver'], ['what are bo motors', 'motor'], ['what is the l298n', 'driver'], ['why do you have a castor wheel', 'castor'],
-  ['what battery do you use', 'battery'], ['why do you have two batteries', 'battery'], ['what is a voltage regulator', 'regulator'], ['what is the oled for', 'oled'], ['what is a sensor', 'sensor'], ['what is 3d printing', 'print'], ['what is laser cutting', 'laser'],
+[['what do you contain', 'inside'], ['what is the esp32', 'chip'], ['what does the motor driver do', 'driver'], ['what are bo motors', 'motor'], ['what is the l298n', 'driver'],
+  ['what battery do you use', 'battery'], ['why do you have two batteries', 'battery'], ['what is a voltage regulator', 'regulator'], ['what is the oled for', 'oled'], ['what is a sensor', 'sensor'], ['what is 3d printing', 'print'], ['what is laser cutting', 'laser'], ['what is your body made of', 'laser'],
   ['what is cnc', 'gears'], ['what is design thinking', 'think'], ['what is robotics', 'arm'], ['what is bluetooth', 'ble'], ['what is soldering', 'solder'], ['what is a makerspace', 'tools'],
   ['tell me a joke', ''], ['who made you', ''], ['what time is it', '']].forEach(([t, id]) => ok('drawing for "' + t + '"', drawn(t), id));
 ok('every drawing exists', mine.items.every(it => !S.pick(it) || S.art[S.pick(it)]), true);

@@ -29,7 +29,7 @@
   }
 
   const SAME = { whats: 'what', whos: 'who', hows: 'how', wheres: 'where', whens: 'when', your: 'you', yours: 'you', yourself: 'you', u: 'you', ur: 'you',
-    made: 'make', built: 'make', build: 'make', create: 'make', created: 'make', creator: 'make', component: 'part', castor: 'caster', convertor: 'converter', maker: 'make',
+    made: 'make', built: 'make', build: 'make', create: 'make', created: 'make', creator: 'make', component: 'part', convertor: 'converter', maker: 'make',
     empathise: 'empathy', empathize: 'empathy', printer: 'print', printing: 'print', cutter: 'cut', cutting: 'cut', prototyping: 'prototype', used: 'use', using: 'use', found: 'use', stage: 'step', cars: 'car', hi: 'hello', hey: 'hello', namaste: 'hello', esp: 'esp32', '32': '' };
   // Words that carry little meaning. They count a little, never enough to decide.
   const SMALL = new Set(('a an the is are am was were be do does did can could will would shall should of to in on at for and or it this that there '
