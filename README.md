@@ -82,7 +82,7 @@ Motors: ordinary yellow BO motors are 3 to 6 V. The L298N uses up about 2 V, and
 2. Tap the face and speak. Allow the microphone the first time. Turn on **Hands-free** to keep it listening.
 3. In **Settings**, press **Drive 2 seconds**, measure how far it went and type that in. Do the same with the quarter turn. Distances and angles are timed, so they are approximate and drift as the battery drains.
 
-The car on the screen moves only when the real car reports that it is moving. With no car connected its flame is nearly out; **Connect car** lights it again.
+The car on the screen moves only when the real car reports that it is moving. With no car connected its flame is nearly out, and it answers no questions and takes no commands: it only asks you to connect Bluetooth. **Connect car** lights it again.
 
 When Agni answers a question about a part or a topic, a small moving drawing of it appears beside the car (`js/scenes.js`).
 

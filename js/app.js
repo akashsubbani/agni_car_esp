@@ -164,7 +164,16 @@ function fromCar(raw) {
     showScene('sensor', p[1] + ' cm');
   } else if (p[0] === 'OK' && p[1] === 'DANCE') flash('party', 3400);
 }
-// The horn sounds from this tablet, not from the car, so it works without a connection too.
+// Without Bluetooth the car does nothing except ask to be connected.
+function needCar() {
+  if (rx) return true;
+  const text = wantLink ? 'I lost my Bluetooth connection. I am trying to reconnect, please wait.'
+    : 'My Bluetooth is not connected. Please tap Connect car first.';
+  log(text, 'car');
+  speak(text);
+  return false;
+}
+// The horn sounds from this tablet, not from the car.
 let audio = null;
 function honk() {
   flash('honk-on', 600);
@@ -187,12 +196,11 @@ function honk() {
 }
 const isHorn = a => a.cmd === 'H';
 function run(actions) {
-  if (!actions || !actions.length) return;
+  if (!actions || !actions.length || !needCar()) return;
   if (actions.some(isHorn)) honk();
   actions = actions.filter(a => !isHorn(a));
   if (!actions.length) return;
   const wires = planWire(actions, state);
-  if (!rx) { log('The car is not connected, so it will not move.'); return; }
   wires.forEach(send);
   showControls();
 }
@@ -397,6 +405,7 @@ function handle(text, spoken) {
   const cmd = parseLocal(text, { driveMs: cfg.driveS * 1000, turnMs: cfg.turnMs, cmPerSec: cfg.cm2s / 2, speed: state.speed, name: carNames });
   if (!cmd && spoken && handsFree() && cfg.needName && !addressed(text, carNames)) return resume();  // people talking nearby
   log(text, 'me');
+  if (!needCar()) return;
   if (!cmd) return ask(text);
   run(cmd.actions);
   const last = cmd.actions[cmd.actions.length - 1];
@@ -410,27 +419,31 @@ function stopNow() { send('S'); shutUp(); resume(); }
 
 /* ---------- Buttons ---------- */
 $('connectBtn').onclick = () => { if (rx) { wantLink = wasLinked = false; send('S'); chain.then(() => device.gatt.disconnect()); } };
-$('relight').onclick = () => { wantLink = false; connect(); };
+$('relight').onclick = () => { wantLink = false; shutUp(); resume(); connect(); };
 $('face').onclick = () => {
-  if (!rx) flash('poke', 600);
+  if (!rx) {
+    flash('poke', 600); hush();
+    if (speaking) { shutUp(); resume(); } else needCar();
+    return;
+  }
   if (rec) { $('handsFree').checked = false; hush(); mood('idle'); return; }
   shutUp(); listen();
 };
-$('handsFree').onchange = () => { if (handsFree()) listen(); else { hush(); if (!speaking) mood('idle'); } };
+$('handsFree').onchange = () => { if (handsFree() && !rx) { $('handsFree').checked = false; needCar(); } else if (handsFree()) listen(); else { hush(); if (!speaking) mood('idle'); } };
 $('typeForm').onsubmit = e => { e.preventDefault(); const t = $('typeBox').value; $('typeBox').value = ''; shutUp(); handle(t, false); };
-$('pick').onchange = () => { const q = $('pick').value; $('pick').selectedIndex = 0; shutUp(); hush(); log(q, 'me'); ask(q); };
+$('pick').onchange = () => { const q = $('pick').value; $('pick').selectedIndex = 0; shutUp(); hush(); log(q, 'me'); if (needCar()) ask(q); };
 $('stopBtn').onpointerdown = stopNow;
 $('stopBtn').onclick = e => { if (e.detail === 0) stopNow(); };  // keyboard
 document.querySelectorAll('[data-hold]').forEach(b => {
-  const go = () => { b.classList.add('held'); send('S'); send(b.dataset.hold); };
+  const go = () => { if (!needCar()) return; b.classList.add('held'); send('S'); send(b.dataset.hold); };
   const halt = () => { if (b.classList.contains('held')) { b.classList.remove('held'); send('S'); } };
   b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); go(); });
   ['pointerup', 'pointercancel', 'lostpointercapture', 'blur', 'keyup'].forEach(n => b.addEventListener(n, halt));
   b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) go(); });
   b.addEventListener('contextmenu', e => e.preventDefault());
 });
-document.querySelectorAll('[data-cmd]').forEach(b => { b.onclick = () => send(b.dataset.cmd); });
-$('hornBtn').onclick = honk;
+document.querySelectorAll('[data-cmd]').forEach(b => { b.onclick = () => { if (needCar()) send(b.dataset.cmd); }; });
+$('hornBtn').onclick = () => { if (needCar()) honk(); };
 $('lightBtn').onclick = () => run([{ cmd: state.lights ? 'LED_OFF' : 'LED_ON', ms: 0 }]);
 $('speed').oninput = () => { state.speed = +$('speed').value; showControls(); };
 $('speed').onchange = () => send('V ' + state.speed);
